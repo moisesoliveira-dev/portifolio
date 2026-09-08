@@ -1,0 +1,17 @@
+.orbit-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.orbit-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* Spinner nativo do p5.js (aparece no setup e às vezes fica órfão no React StrictMode) */
+.loading-indicator {
+  display: none !important;
+}
