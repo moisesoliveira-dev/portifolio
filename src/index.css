@@ -1,0 +1,44 @@
+:root {
+  --ink: #1c1917;
+  --accent: #0e7490;
+  --surface: #f4efe9;
+  --font-display: 'Syne', 'Avenir Next', sans-serif;
+  --font-body: 'Outfit', 'Avenir Next', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  background: #ebe4dc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+/* p5.js 2.x injeta .loading-indicator no setup; esconde sempre */
+.loading-indicator {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
