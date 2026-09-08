@@ -1,0 +1,111 @@
+.add-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(28, 25, 23, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+.add-modal__card {
+  width: min(400px, 100%);
+  padding: 1.35rem 1.4rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.15);
+  animation: modal-in 200ms ease-out;
+}
+
+.add-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.add-modal__sub {
+  margin: 0.3rem 0 1.1rem;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.add-modal__form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.add-modal__form label {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.add-modal__form input,
+.add-modal__form textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  padding: 0.55rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  background: #fff;
+  outline: none;
+  resize: vertical;
+}
+
+.add-modal__form input:focus,
+.add-modal__form textarea:focus {
+  border-color: var(--accent);
+}
+
+.add-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.add-modal__ghost,
+.add-modal__submit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.add-modal__ghost {
+  background: transparent;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.add-modal__submit {
+  background: var(--ink);
+  color: #f4efe9;
+}
+
+.add-modal__submit:hover {
+  background: var(--accent);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
