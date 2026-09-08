@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { AddProjectModal } from './components/AddProjectModal'
 import { HeroChrome } from './components/HeroChrome'
+import { HowToModal } from './components/HowToModal'
 import { OrbitPortfolio } from './components/OrbitPortfolio'
 import { ProjectPanel } from './components/ProjectPanel'
 import { useAdminHotkey } from './hooks/useAdminHotkey'
@@ -14,6 +15,7 @@ export default function App() {
   const [hover, setHover] = useState<FocusInfo>(null)
   const [modalPinned, setModalPinned] = useState(false)
   const [adminOpen, setAdminOpen] = useState(false)
+  const [howtoOpen, setHowtoOpen] = useState(true)
   const clearFocusRef = useRef<(() => void) | null>(null)
 
   useAdminHotkey(
@@ -79,6 +81,8 @@ export default function App() {
         onPin={setModalPinned}
         onClose={handleClose}
       />
+
+      <HowToModal open={howtoOpen} onClose={() => setHowtoOpen(false)} />
 
       <AddProjectModal
         open={adminOpen}
