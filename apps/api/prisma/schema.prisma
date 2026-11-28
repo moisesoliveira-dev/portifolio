@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  description String   @default("")
+  year        Int
+  role        String   @default("")
+  category    String   @default("Sistema web")
+  status      String   @default("Em produção")
+  stack       String[]
+  color       String   @default("#ff4d12")
+  coverUrl    String?
+  gallery     String[]
+  liveUrl     String?
+  repoUrl     String?
+  featured    Boolean  @default(false)
+  published   Boolean  @default(false)
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, position])
+}
+
+model Profile {
+  id           Int      @id @default(1)
+  name         String
+  role         String
+  headline     String
+  shortBio     String
+  about        String
+  location     String   @default("")
+  availability String   @default("")
+  email        String   @default("")
+  photoUrl     String?
+  skills       String[]
+  links        Json     @default("[]")
+  experiences  Json     @default("[]")
+  chatNotes    String   @default("")
+  updatedAt    DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
