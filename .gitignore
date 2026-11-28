@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+apps/api/uploads/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+*.log
+
+# Gerado automaticamente pelo next dev
+apps/web/AGENTS.md
