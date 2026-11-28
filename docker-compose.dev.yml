@@ -1,0 +1,6 @@
+# Só para desenvolvimento: expõe o banco para a API rodando fora do Docker.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+services:
+  db:
+    ports:
+      - '127.0.0.1:5435:5432'
