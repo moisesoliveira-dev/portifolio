@@ -1,91 +1,43 @@
-import { PrismaClient } from '@prisma/client';
-import { config } from './config';
+import type { PrismaClient } from '@prisma/client';
 
-const demoProjects = [
-  {
-    slug: 'exemplo-gestao-de-estoque',
-    title: 'Estoque Vivo (exemplo)',
-    summary: 'Controle de estoque com leitura de código de barras e alerta de reposição.',
-    category: 'ERP',
-    stack: ['Next.js', 'NestJS', 'PostgreSQL'],
-    color: '#ff4d12',
-    featured: true,
-    role: 'Full stack',
-    year: 2026,
-  },
-  {
-    slug: 'exemplo-agenda-online',
-    title: 'Marca Hora (exemplo)',
-    summary: 'Agendamento online com confirmação automática e painel por profissional.',
-    category: 'SaaS',
-    stack: ['React', 'Node.js', 'Docker'],
-    color: '#1f3bff',
-    featured: true,
-    role: 'Full stack',
-    year: 2025,
-  },
-  {
-    slug: 'exemplo-painel-financeiro',
-    title: 'Caixa Claro (exemplo)',
-    summary: 'Painel financeiro com conciliação, categorias e relatórios mensais.',
-    category: 'Dashboard',
-    stack: ['TypeScript', 'PostgreSQL'],
-    color: '#0f7a4a',
-    featured: true,
-    role: 'Backend',
-    year: 2025,
-  },
-  {
-    slug: 'exemplo-atendimento',
-    title: 'Fila Zero (exemplo)',
-    summary: 'Central de chamados com triagem, prazos e histórico por cliente.',
-    category: 'Sistema web',
-    stack: ['NestJS', 'Redis'],
-    color: '#8a1c1c',
-    featured: false,
-    role: 'Backend',
-    year: 2024,
-  },
-];
+const profile = {
+  name: 'Moisés Oliveira',
+  role: 'Desenvolvedor de sistemas',
+  headline: 'Sistemas web completos, do banco de dados à tela.',
+  shortBio: 'Desenvolvo aplicações com TypeScript, da API à interface.',
+  about:
+    'Sou Moisés Oliveira, desenvolvedor de sistemas. Neste portfólio você encontra o FinnAgent, um sistema de finanças pessoais com assistente de IA: o que ele faz e com quais tecnologias foi construído.',
+  skills: ['TypeScript', 'Next.js', 'NestJS', 'React', 'PostgreSQL', 'Prisma', 'Redis', 'LangGraph', 'Docker'],
+  links: [{ label: 'GitHub', url: 'https://github.com/moisesoliveira-dev' }],
+  experiences: [],
+};
 
-/** Roda só na primeira inicialização: apagar os exemplos no painel não os traz de volta. */
+const finnagent = {
+  slug: 'finnagent',
+  title: 'FinnAgent',
+  summary: 'Controle de finanças pessoais com metas, agenda, relatórios, importação de extratos e assistente de IA.',
+  description: [
+    'O FinnAgent, que na interface se chama Prumo, é um sistema de controle de finanças pessoais. Ele reúne lançamentos organizados em grupos e sessões, metas, agenda, relatórios e um dashboard por dia, mês ou ano.',
+    'Os extratos podem ser importados em OFX, CSV, foto ou PDF. As linhas lidas passam por uma conferência, em que o sistema sugere o lançamento correspondente e a pessoa confirma. Há também um assistente de IA que consulta, cria e edita lançamentos.',
+    'O projeto é um monorepo: interface em Next.js, API em NestJS com Prisma e PostgreSQL, filas com Redis e BullMQ e um serviço separado de agentes com LangChain e LangGraph. Um app mobile em Ionic React com Capacitor compartilha os mesmos contratos.',
+  ].join('\n\n'),
+  year: 2026,
+  role: 'Full stack',
+  category: 'Finanças pessoais',
+  status: 'Em desenvolvimento',
+  stack: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'LangGraph', 'Ionic React', 'Capacitor'],
+  color: '#1f3bff',
+  featured: true,
+  published: true,
+  gallery: [],
+};
+
+/** Conteúdo inicial. Roda só enquanto não há perfil: o que for editado no painel não é sobrescrito. */
 export async function seedIfEmpty(prisma: PrismaClient) {
   if (await prisma.profile.findUnique({ where: { id: 1 } })) return;
 
-  await prisma.profile.create({
-    data: {
-      id: 1,
-      name: 'Seu Nome',
-      role: 'Desenvolvedor de sistemas',
-      headline: 'Construo sistemas que aguentam o uso de verdade.',
-      shortBio: 'Do banco de dados à tela: sistemas web completos, publicados e mantidos.',
-      about:
-        'Este texto é um ponto de partida. Entre no painel em /admin e conte quem você é, que tipo de problema gosta de resolver e como costuma trabalhar. O assistente do site também usa este conteúdo para responder aos visitantes.',
-      location: 'Brasil',
-      availability: 'Disponível para novos projetos',
-      email: '',
-      skills: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'LangGraph'],
-      links: [{ label: 'GitHub', url: 'https://github.com/' }],
-      experiences: [
-        {
-          period: '2024 — hoje',
-          title: 'Cargo de exemplo',
-          company: 'Empresa de exemplo',
-          description: 'Troque pelo painel: descreva o que você construiu e o resultado.',
-        },
-      ],
-    },
-  });
-
-  if (!config.seedDemo) return;
-  await prisma.project.createMany({
-    data: demoProjects.map((project, position) => ({
-      ...project,
-      position,
-      published: true,
-      gallery: [],
-      description:
-        'Projeto de demonstração, criado para você ver o layout preenchido.\n\nEdite ou apague no painel e cadastre os seus sistemas: o problema que existia, o que você construiu e o que mudou depois.',
-    })),
-  });
+  await prisma.$transaction([
+    prisma.project.upsert({ where: { slug: finnagent.slug }, update: {}, create: finnagent }),
+    prisma.profile.create({ data: { id: 1, ...profile } }),
+  ]);
 }

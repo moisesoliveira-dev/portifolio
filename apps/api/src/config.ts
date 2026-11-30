@@ -14,7 +14,6 @@ export const config = {
   cookieSecure: process.env.COOKIE_SECURE === 'true',
   trustProxy: Number(process.env.TRUST_PROXY ?? 1),
   uploadDir: process.env.UPLOAD_DIR ?? 'uploads',
-  seedDemo: process.env.SEED_DEMO !== 'false',
   chat: {
     apiKey: process.env.ANTHROPIC_API_KEY?.trim() || '',
     model: process.env.ANTHROPIC_MODEL?.trim() || 'claude-opus-5-5',

@@ -35,7 +35,6 @@ services:
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
       ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT-low}
       CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-300}
-      SEED_DEMO: ${SEED_DEMO:-true}
       UPLOAD_DIR: /app/uploads
     volumes:
       - uploads:/app/uploads

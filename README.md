@@ -45,12 +45,12 @@ Outros comandos: `npm run typecheck` e `npm run build`.
 
 ## Primeiros passos no painel
 
-1. **Perfil**: nome, cargo, textos, foto, habilidades, links e experiências. O conteúdo inicial é só um exemplo.
-2. **Sistemas**: apague os quatro itens marcados como "(exemplo)" e cadastre os seus. Sem imagem de capa, o site gera um pôster com a cor do projeto. Apenas itens **Publicados** aparecem no site e no chat; os de **Destaque** entram na pilha de cards.
+1. **Perfil**: nome, cargo, textos, foto, habilidades, links e experiências. A seção de trajetória só aparece quando há experiências cadastradas.
+2. **Sistemas**: cadastre e edite os seus projetos. Sem imagem de capa, o site gera um pôster com a cor do projeto. Apenas itens **Publicados** aparecem no site e no chat; os de **Destaque** entram na pilha de cards.
 3. **Assistente do chat** (no fim da aba Perfil): contexto extra, como formato de trabalho ou perguntas frequentes. O chat pode repetir esse texto a qualquer visitante, então não coloque nada sigiloso.
 4. **Mensagens**: o que chegar pelo formulário de contato aparece aqui. Não há aviso por e-mail.
 
-Os exemplos são criados só na primeira inicialização; depois de apagados, não voltam. Para começar sem nenhum, use `SEED_DEMO=false` antes da primeira subida.
+O conteúdo inicial (`apps/api/src/seed.ts`) é criado só enquanto o banco não tem um perfil. Depois disso, tudo é editado pelo painel.
 
 ## Chat com IA
 
