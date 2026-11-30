@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform, type MotionStyle } from 'motion/react';
 import { useRef } from 'react';
 import { INTRO_DELAY } from '@/lib/motion';
 import type { Profile } from '@/lib/types';
@@ -46,14 +46,17 @@ export function Hero({ profile }: { profile: Profile }) {
     <section className="hero" ref={ref}>
       <div className="hero__top">
         <p className="eyebrow">
-          <SplitText text={`${profile.role} — ${profile.location}`} delay={INTRO_DELAY + 0.3} stagger={0.03} />
+          <SplitText text={[profile.role, profile.location].filter(Boolean).join(' — ')} delay={INTRO_DELAY + 0.3} stagger={0.03} />
         </p>
         <p className="hero__headline">
           <SplitText text={profile.headline} delay={INTRO_DELAY + 0.45} />
         </p>
       </div>
 
-      <motion.h1 className="hero__title" style={{ y: titleY }}>
+      <motion.h1
+        className="hero__title"
+        style={{ y: titleY, '--longest': Math.max(first.length, rest.join(' ').length) } as MotionStyle}
+      >
         <SplitText text={first} by="letter" delay={INTRO_DELAY} playful />
         {rest.length > 0 && <SplitText text={rest.join(' ')} by="letter" delay={INTRO_DELAY + 0.2} className="hero__surname" playful />}
       </motion.h1>

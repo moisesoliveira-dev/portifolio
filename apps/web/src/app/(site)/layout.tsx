@@ -27,7 +27,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </noscript>
       <Preloader />
       <Cursor />
-      <Header name={profile.name} links={profile.links} />
+      <Header name={profile.name} links={profile.links} hasTimeline={profile.experiences.length > 0} />
       {children}
       <Contact profile={profile} />
       <ChatWidget ownerName={profile.name} />

@@ -289,7 +289,8 @@ body:has(.timeline) .contact__curve i { background: var(--paper-2); box-shadow: 
   .sticker--status { top: 31%; left: 28%; font-size: 13px; }
   .sticker--star { display: none; }
   .sticker--stack { top: 42%; left: 8%; font-size: 11px; }
-  .hero__title { font-size: 27vw; }
+  /* Cabe a palavra mais longa do nome sem quebrar no meio. */
+  .hero__title { font-size: min(27vw, calc(148vw / var(--longest, 5))); }
   .hero__surname { text-align: left; }
   .hero__bottom { padding-right: var(--pad); }
   .case__cover, .case__shot { height: 56vh; }

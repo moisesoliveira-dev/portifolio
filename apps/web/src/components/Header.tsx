@@ -16,7 +16,8 @@ const NAV = [
   { href: '/#contato', label: 'Contato' },
 ];
 
-export function Header({ name, links }: { name: string; links: ProfileLink[] }) {
+export function Header({ name, links, hasTimeline }: { name: string; links: ProfileLink[]; hasTimeline: boolean }) {
+  const nav = NAV.filter((item) => hasTimeline || item.href !== '/#trajetoria');
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -42,7 +43,7 @@ export function Header({ name, links }: { name: string; links: ProfileLink[] }) 
           <span>©</span> {name}
         </Link>
         <nav className="header__nav" aria-label="Principal">
-          {NAV.map((item) => (
+          {nav.map((item) => (
             <Magnetic key={item.href} strength={0.35}>
               <Link href={item.href} className="roll">
                 <span data-text={item.label}>{item.label}</span>
@@ -89,7 +90,7 @@ export function Header({ name, links }: { name: string; links: ProfileLink[] }) 
               </svg>
               <p className="eyebrow">Navegação</p>
               <ul>
-                {[{ href: '/', label: 'Início' }, ...NAV].map((item, index) => (
+                {[{ href: '/', label: 'Início' }, ...nav].map((item, index) => (
                   <motion.li
                     key={item.href}
                     initial={{ x: 140, rotate: 6 }}

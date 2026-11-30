@@ -76,7 +76,7 @@ export function Contact({ profile }: { profile: Profile }) {
       </motion.div>
 
       <div className="contact__inner">
-        <p className="eyebrow">(03) Contato</p>
+        <p className="eyebrow">({profile.experiences.length ? '03' : '02'}) Contato</p>
         <motion.h2 className="contact__title" style={{ x: titleX }}>
           <SplitText text="Vamos" by="letter" /> <br />
           <SplitText text="conversar?" by="letter" delay={0.2} className="serif" playful />
